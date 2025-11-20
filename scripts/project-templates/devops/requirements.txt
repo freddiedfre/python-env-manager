@@ -1,7 +1,35 @@
-ansible
-boto3
-requests
-pyyaml
-jinja2
-pytest
-black
+# DevOps & Infrastructure Automation
+# Production-grade packages with version constraints
+
+# Configuration Management
+ansible>=9.2.0,<10.0.0
+ansible-core>=2.16.0,<3.0.0
+
+# Cloud SDKs
+boto3>=1.34.0,<2.0.0
+botocore>=1.34.0,<2.0.0
+google-cloud-storage>=2.14.0,<3.0.0
+azure-storage-blob>=12.19.0,<13.0.0
+
+# HTTP & API
+requests>=2.31.0,<3.0.0
+urllib3>=2.2.0,<3.0.0
+
+# Data Formats
+pyyaml>=6.0.1,<7.0.0
+jinja2>=3.1.3,<4.0.0
+toml>=0.10.2,<0.11.0
+
+# CLI Tools
+click>=8.1.7,<9.0.0
+rich>=13.7.0,<14.0.0
+
+# Containers
+docker>=7.0.0,<8.0.0
+kubernetes>=29.0.0,<30.0.0
+
+# Testing & Quality
+pytest>=8.0.0,<9.0.0
+pytest-cov>=4.1.0,<5.0.0
+black>=24.1.0,<25.0.0
+ruff>=0.2.0,<0.3.0

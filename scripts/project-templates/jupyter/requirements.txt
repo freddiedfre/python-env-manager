@@ -1,5 +1,26 @@
-jupyterlab
-notebook
-ipykernel
-pandas
-matplotlib
+# Jupyter & Interactive Computing
+# Production-grade packages with version constraints
+
+# Jupyter Stack
+jupyterlab>=4.1.0,<5.0.0
+notebook>=7.1.0,<8.0.0
+ipykernel>=6.29.0,<7.0.0
+ipywidgets>=8.1.0,<9.0.0
+
+# Data Science Core
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.0,<2.0.0
+scipy>=1.12.0,<2.0.0
+
+# Visualization
+matplotlib>=3.8.0,<4.0.0
+seaborn>=0.13.0,<0.14.0
+plotly>=5.18.0,<6.0.0
+
+# Performance
+numba>=0.59.0,<0.60.0
+polars>=0.20.0,<0.21.0
+
+# Extensions
+jupyter-lsp>=2.2.0,<3.0.0
+jupyterlab-git>=0.50.0,<0.51.0

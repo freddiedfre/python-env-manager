@@ -3,13 +3,27 @@ channels:
   - conda-forge
   - defaults
 dependencies:
-  - python=3.10
-  - numpy
-  - pandas
-  - matplotlib
-  - seaborn
-  - scikit-learn
-  - jupyterlab
+  # Core Python
+  - python=3.12
+
+  # Data Science Stack
+  - numpy>=1.26,<2.0
+  - pandas>=2.2,<3.0
+  - scipy>=1.12,<2.0
+  - scikit-learn>=1.4,<2.0
+
+  # Visualization
+  - matplotlib>=3.8,<4.0
+  - seaborn>=0.13,<0.14
+  - plotly>=5.18,<6.0
+
+  # Jupyter
+  - jupyterlab>=4.1,<5.0
+  - notebook>=7.1,<8.0
+
   - pip
   - pip:
-    - ipykernel
+    # Additional packages via pip
+    - ipykernel>=6.29.0,<7.0.0
+    - black>=24.1.0,<25.0.0
+    - ruff>=0.2.0,<0.3.0

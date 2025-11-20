@@ -17,6 +17,7 @@ COMMANDS_DIR="$SCRIPTS_DIR/commands"
 source "$LIB_DIR/logging.sh"
 source "$LIB_DIR/config.sh"
 source "$LIB_DIR/os-detector.sh"
+source "$LIB_DIR/pkg-manager.sh"
 source "$LIB_DIR/utils.sh"
 source "$LIB_DIR/venv-manager.sh"
 source "$LIB_DIR/registry.sh"
@@ -33,13 +34,15 @@ show_help() {
     echo "Usage: pem <command> [arguments]"
     echo ""
     echo "Commands:"
-    echo "  init    Initialize a new project"
-    echo "  list    List registered projects"
-    echo "  scan    Scan for security vulnerabilities"
-    echo "  doctor  Check system health"
-    echo "  backup  Manage backups"
-    echo "  stats   Show usage statistics"
-    echo "  setup   Run initial system setup"
+    echo "  init         Initialize a new project"
+    echo "  list         List registered projects"
+    echo "  scan         Scan for security vulnerabilities"
+    echo "  doctor       Check system health"
+    echo "  backup       Manage backups"
+    echo "  stats        Show usage statistics"
+    echo "  init-venvs   Initialize managed virtual environments (~/.venvs/*)"
+    echo "  list-venvs   List all managed virtual environments"
+    echo "  setup        Run initial system setup"
     echo ""
     echo "Run 'pem <command> --help' for more information."
 }
@@ -76,6 +79,12 @@ case "$COMMAND" in
     "stats")
         source "$COMMANDS_DIR/analytics.sh"
         cmd_stats "$@"
+        ;;
+    "init-venvs")
+        source "$SCRIPTS_DIR/create-ide-envs.sh"
+        ;;
+    "list-venvs")
+        list_managed_venvs
         ;;
     "setup")
         source "$SCRIPTS_DIR/init-system.sh"
