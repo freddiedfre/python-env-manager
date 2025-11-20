@@ -12,23 +12,47 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Generate Changelog
+      - name: Get version from tag
+        id: version
+        run: echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Package release assets
+        run: |
+          mkdir -p dist
+
+          # Create tarball with all necessary files
+          tar -czf dist/pem-${{ steps.version.outputs.version }}.tar.gz \
+            bin/ scripts/ configs/ docs/ examples/ \
+            README.md LICENSE CHANGELOG.md Makefile setup.sh \
+            .editorconfig .pre-commit-config.yaml
+
+          # Create checksums
+          cd dist
+          sha256sum pem-${{ steps.version.outputs.version }}.tar.gz > checksums.txt
+          cat checksums.txt
+
+      - name: Generate changelog
         id: changelog
-        uses: mikepenz/release-changelog-builder-action@v3
+        uses: mikepenz/release-changelog-builder-action@v4
+        with:
+          configuration: .github/release-drafter.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
           body: ${{ steps.changelog.outputs.changelog }}
           files: |
-            scripts/**/*
-            README.md
-            LICENSE
+            dist/pem-*.tar.gz
+            dist/checksums.txt
+          generate_release_notes: true
+          make_latest: true
+          draft: false
+          prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

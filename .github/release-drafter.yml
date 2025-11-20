@@ -1,0 +1,82 @@
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
+categories:
+  - title: '🚀 Features'
+    labels:
+      - 'feat'
+      - 'feature'
+      - 'enhancement'
+  - title: '🐛 Bug Fixes'
+    labels:
+      - 'fix'
+      - 'bugfix'
+      - 'bug'
+  - title: '🧰 Maintenance'
+    labels:
+      - 'chore'
+      - 'refactor'
+      - 'maintenance'
+  - title: '📚 Documentation'
+    labels:
+      - 'docs'
+      - 'documentation'
+  - title: '🔒 Security'
+    labels:
+      - 'security'
+      - 'vulnerability'
+
+change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+
+version-resolver:
+  major:
+    labels:
+      - 'major'
+      - 'breaking'
+      - 'breaking-change'
+  minor:
+    labels:
+      - 'minor'
+      - 'feat'
+      - 'feature'
+  patch:
+    labels:
+      - 'patch'
+      - 'fix'
+      - 'bugfix'
+  default: patch
+
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  **Full Changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
+
+  ## Installation
+
+  ```bash
+  # Download and extract
+  curl -L https://github.com/$OWNER/$REPOSITORY/releases/download/v$RESOLVED_VERSION/pem-v$RESOLVED_VERSION.tar.gz | tar xz
+  cd python-env-manager
+  make install
+  ```
+
+autolabeler:
+  - label: 'feat'
+    branch:
+      - '/^feat(ure)?[/-].+/'
+  - label: 'fix'
+    branch:
+      - '/^fix[/-].+/'
+      - '/^hotfix[/-].+/'
+  - label: 'chore'
+    branch:
+      - '/^chore[/-].+/'
+  - label: 'docs'
+    branch:
+      - '/^docs?[/-].+/'
+  - label: 'security'
+    files:
+      - '**/*security*'
+      - '**/*vulnerability*'

@@ -8,24 +8,71 @@ on:
 
 jobs:
   test:
-    name: Test on ${{ matrix.os }}
+    name: Test on ${{ matrix.os }} with Python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os:
+          - ubuntu-latest
+          - ubuntu-22.04
+          - ubuntu-20.04
+          - macos-latest
+          - macos-12
+          - windows-latest
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+        exclude:
+          # Reduce matrix size - only test Python 3.12 on older OS versions
+          - os: ubuntu-20.04
+            python-version: '3.10'
+          - os: ubuntu-20.04
+            python-version: '3.11'
+          - os: ubuntu-20.04
+            python-version: '3.13'
+          - os: macos-12
+            python-version: '3.10'
+          - os: macos-12
+            python-version: '3.11'
+          - os: macos-12
+            python-version: '3.13'
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.12'
+        python-version: ${{ matrix.python-version }}
 
-    - name: Install Dependencies
+    - name: Install system dependencies (Linux)
+      if: runner.os == 'Linux'
       run: |
-        sudo apt-get update
+        sudo apt-get update -qq
         sudo apt-get install -y jq curl
 
-    - name: Run Tests
-      run: ./tests/run_tests.sh
+    - name: Install system dependencies (macOS)
+      if: runner.os == 'macOS'
+      run: |
+        brew install jq
+
+    - name: Install system dependencies (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        choco install -y jq curl
+
+    - name: Run tests
+      shell: bash
+      run: |
+        chmod +x tests/run_tests.sh
+        ./tests/run_tests.sh
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results-${{ matrix.os }}-py${{ matrix.python-version }}
+        path: |
+          tests/*.log
+          tests/results/
+        retention-days: 7

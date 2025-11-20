@@ -1,0 +1,65 @@
+name: Version Bump
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Semver type of new version (major / minor / patch)'
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+jobs:
+  bump-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Bump version and create tag
+        id: bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Get current version from bin/pem
+          current_version=$(grep 'VERSION=' bin/pem | cut -d'"' -f2)
+          echo "Current version: $current_version"
+
+          # Calculate new version
+          new_version=$(npx semver -i ${{ github.event.inputs.version }} $current_version)
+          echo "New version: $new_version"
+
+          # Update version in bin/pem
+          sed -i "s/VERSION=\"$current_version\"/VERSION=\"$new_version\"/" bin/pem
+
+          # Commit and tag
+          git add bin/pem
+          git commit -m "chore(release): bump version to v$new_version"
+          git tag -a "v$new_version" -m "Release v$new_version"
+          git push origin main --tags
+
+          echo "new_version=$new_version" >> $GITHUB_OUTPUT
+
+      - name: Create release summary
+        run: |
+          echo "## Version Bumped Successfully! 🎉" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **New Version**: v${{ steps.bump.outputs.new_version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Type**: ${{ github.event.inputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Tag**: v${{ steps.bump.outputs.new_version }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "The release workflow will automatically trigger and create a GitHub release." >> $GITHUB_STEP_SUMMARY
