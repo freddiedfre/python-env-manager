@@ -1,0 +1,18 @@
+{
+    "workspace_name": "My Super App",
+    "projects": [
+        {
+            "name": "backend",
+            "path": "./backend",
+            "type": "web"
+        },
+        {
+            "name": "data-pipeline",
+            "path": "./data-pipeline",
+            "type": "data-science"
+        }
+    ],
+    "shared_env_vars": {
+        "DATABASE_URL": "postgres://localhost:5432/mydb"
+    }
+}

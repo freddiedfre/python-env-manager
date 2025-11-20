@@ -1,0 +1,24 @@
+name: PEM CI Workflow
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install PEM
+        run: |
+          git clone https://github.com/freddiedfre/python-env-manager.git /tmp/pem
+          cd /tmp/pem && make install
+          echo "$HOME/bin" >> $GITHUB_PATH
+
+      - name: Initialize Project
+        run: pem init my-app standard
+
+      - name: Run Tests
+        run: |
+          source my-app/.venv/bin/activate
+          pip install pytest
+          pytest

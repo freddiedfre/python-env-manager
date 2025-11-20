@@ -1,0 +1,16 @@
+# Windsorf Internal Tooling Configuration
+
+tooling:
+  registry: "https://pypi.org/simple"
+  mirror: "https://pypi.org/simple"
+
+  security:
+    audit_level: "high"
+    allowed_licenses:
+      - "MIT"
+      - "Apache-2.0"
+      - "BSD-3-Clause"
+
+  build:
+    backend: "setuptools"
+    wheel_dir: "dist"

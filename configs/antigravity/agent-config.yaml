@@ -1,0 +1,38 @@
+# Antigravity Agent Configuration
+# Defines capabilities and workflow preferences for the AI assistant.
+
+agent:
+  name: "Python Dev Assistant"
+  role: "Senior Software Engineer"
+  capabilities:
+    - code_generation
+    - debugging
+    - refactoring
+    - documentation
+    - testing
+    - security_auditing
+
+workflow:
+  default_mode: "agentic"
+  auto_approve_safe_commands: true
+  max_steps: 50
+  context_window: 128000
+
+  # Tools allowed to be used autonomously
+  allowed_tools:
+    - read_file
+    - list_dir
+    - grep_search
+    - run_test
+
+environment:
+  python_version: "3.12"
+  package_manager: "pip"
+  linter: "ruff"
+  formatter: "black"
+  test_runner: "pytest"
+
+preferences:
+  docstring_style: "google"
+  type_hints: "strict"
+  error_handling: "robust" # prefer try/except blocks

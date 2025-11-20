@@ -1,0 +1,29 @@
+{
+    "recommendations": [
+        // Python Core
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        // Linting & Formatting
+        "charliermarsh.ruff",
+        "ms-python.black-formatter",
+        "ms-python.isort",
+        // Documentation
+        "njpwerner.autodocstring",
+        // Data Formats
+        "tamasfe.even-better-toml",
+        "redhat.vscode-yaml",
+        "yzhang.markdown-all-in-one",
+        "mechatroner.rainbow-csv",
+        // Git & DevOps
+        "eamodio.gitlens",
+        "ms-azuretools.vscode-docker",
+        "github.vscode-github-actions",
+        // Testing
+        "littlefoxteam.vscode-python-test-adapter",
+        // Productivity
+        "alefragnani.project-manager",
+        "aaron-bond.better-comments",
+        "usernamehw.errorlens"
+    ]
+}

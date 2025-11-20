@@ -1,0 +1,27 @@
+# Recommended Jupyter Extensions & Widgets
+# Install via: pip install -r configs/jupyter/requirements.txt
+
+# Core
+jupyterlab>=4.0.0
+notebook>=7.0.0
+ipykernel
+
+# Widgets
+ipywidgets
+ipympl  # Matplotlib interactive widget
+
+# Data Visualization
+matplotlib
+seaborn
+altair
+plotly
+
+# Productivity
+jupyterlab-lsp  # Language Server Protocol
+python-lsp-server[all]
+jupyterlab-code-formatter
+black
+isort
+
+# Performance
+jupyterlab-execute-time

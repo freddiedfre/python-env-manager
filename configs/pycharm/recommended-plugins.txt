@@ -1,0 +1,23 @@
+# Recommended PyCharm Plugins
+# Install these via Settings > Plugins > Marketplace
+
+# Core Python Enhancements
+- Ruff (charliermarsh.ruff) - High-performance linting
+- Pydantic (koxudaxi.pydantic) - Better Pydantic support
+- Requirements (mno.requirements) - Requirements.txt support
+
+# File Formats
+- .ignore (hsz.m-ignore) - .gitignore support
+- TOML (org.toml.lang) - TOML support
+- CSV Plugin (net.seesharpsoft.intellij.plugins.csv) - CSV editing
+- Markdown (org.intellij.plugins.markdown) - Markdown support
+
+# DevOps & Git
+- Docker (Docker) - Docker integration
+- GitToolBox (zielu.gittoolbox) - Enhanced Git features
+- GitHub Actions (com.github.actions) - GitHub Actions support
+
+# Productivity
+- Key Promoter X (KeyPromoterX) - Learn shortcuts
+- Rainbow Brackets (izhangzhihao.rainbow.brackets) - Readability
+- String Manipulation (osmedile.intellij.stringmanip) - Text tools
