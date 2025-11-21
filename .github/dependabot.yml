@@ -1,13 +1,43 @@
 version: 2
 updates:
-  - package-ecosystem: "pip"
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  # Project Templates - Web
+  - package-ecosystem: "pip"
+    directory: "/scripts/project-templates/web"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # Project Templates - DevOps
+  - package-ecosystem: "pip"
+    directory: "/scripts/project-templates/devops"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # Project Templates - Jupyter
+  - package-ecosystem: "pip"
+    directory: "/scripts/project-templates/jupyter"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # Project Templates - Standard
+  - package-ecosystem: "pip"
+    directory: "/scripts/project-templates/standard"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # Configs - Jupyter
+  - package-ecosystem: "pip"
+    directory: "/configs/jupyter"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10

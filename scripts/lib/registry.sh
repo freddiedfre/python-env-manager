@@ -7,7 +7,7 @@
 # Assumes logging.sh and config.sh are sourced
 
 PROJECT_REGISTRY_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/python-env-manager/projects.json"
-LOCK_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/python-env-manager/registry.lock"
+
 
 init_registry() {
     if [[ ! -f "$PROJECT_REGISTRY_FILE" ]]; then
@@ -17,13 +17,45 @@ init_registry() {
     fi
 }
 
+LOCK_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/python-env-manager/registry.lock.d"
+
 acquire_lock() {
-    exec 200>"$LOCK_FILE"
-    flock -w 10 200 || { log_error "Failed to acquire lock on registry"; return 1; }
+    local retries=20
+    local wait_time=0.5
+
+    # Try to acquire lock
+    for ((i=0; i<retries; i++)); do
+        if mkdir "$LOCK_DIR" 2>/dev/null; then
+            # Lock acquired
+            return 0
+        fi
+        sleep "$wait_time"
+    done
+
+    # Check for stale lock (older than 30 seconds)
+    if [[ -d "$LOCK_DIR" ]]; then
+        local lock_age
+        if [[ "$OSTYPE" == "darwin"* ]]; then
+            lock_age=$(($(date +%s) - $(stat -f %m "$LOCK_DIR")))
+        else
+            lock_age=$(($(date +%s) - $(stat -c %Y "$LOCK_DIR")))
+        fi
+
+        if (( lock_age > 30 )); then
+            log_warn "Removing stale lock (age: ${lock_age}s)"
+            rmdir "$LOCK_DIR"
+            if mkdir "$LOCK_DIR" 2>/dev/null; then
+                return 0
+            fi
+        fi
+    fi
+
+    log_error "Failed to acquire lock on registry"
+    return 1
 }
 
 release_lock() {
-    flock -u 200
+    rmdir "$LOCK_DIR" 2>/dev/null
 }
 
 register_project_entry() {
