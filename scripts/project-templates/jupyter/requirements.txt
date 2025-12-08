@@ -19,7 +19,7 @@ plotly>=5.18.0,<6.0.0
 
 # Performance
 numba>=0.59.0,<0.60.0
-polars>=0.20.0,<0.21.0
+polars>=0.20.0,<1.37.0
 
 # Extensions
 jupyter-lsp>=2.2.0,<3.0.0
